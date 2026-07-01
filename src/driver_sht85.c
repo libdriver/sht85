@@ -201,6 +201,7 @@ uint8_t sht85_init(sht85_handle_t *handle)
         
         return 1;                                                            /* return error */
     }
+    handle->delay_ms(2);                                                     /* delay 2ms */
     handle->inited = 1;                                                      /* flag finish initialization */
     
     return 0;                                                                /* success return 0 */
@@ -419,15 +420,15 @@ uint8_t sht85_single_read(sht85_handle_t *handle,
     
     if (handle->repeatability == SHT85_REPEATABILITY_HIGH)                         /* repeatability high */
     {
-        command = 0x2400U;                                                         /* set disable high */
+        command = 0x2400U;                                                         /* high */
     }
     else if (handle->repeatability == SHT85_REPEATABILITY_MEDIUM)                  /* repeatability medium */
     {
-        command = 0x240BU;                                                         /* set disable medium */
+        command = 0x240BU;                                                         /* medium */
     }
     else if (handle->repeatability == SHT85_REPEATABILITY_LOW)                     /* repeatability low */
     {
-        command = 0x2416U;                                                         /* set disable low */
+        command = 0x2416U;                                                         /* low */
     }
     else
     {
@@ -756,6 +757,7 @@ uint8_t sht85_soft_reset(sht85_handle_t *handle)
            
         return 1;                                                     /* return error */
     }
+    handle->delay_ms(2);                                              /* delay 2ms */
     
     return 0;                                                         /* success return 0 */
 }
